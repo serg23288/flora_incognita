@@ -62,7 +62,7 @@
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
-            // menuStrip1 privet
+            // menuStrip1 privet SECOND ATTEMPT 20-35
             // 
             menuStrip1.ImageScalingSize = new Size(19, 19);
             menuStrip1.Items.AddRange(new ToolStripItem[] { оснвныеДанныеИзBDMySQLToolStripMenuItem, ljfdbnmHfcnToolStripMenuItem, очисткаToolStripMenuItem, заToolStripMenuItem, тестМетодаToolStripMenuItem });
