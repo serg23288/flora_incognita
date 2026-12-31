@@ -253,7 +253,7 @@ namespace Menu_14
 
                 // Формируем путь к изображению
                 // Предполагаем, что изображения хранятся в папке Images с названиями {latinName}.jpg
-                string imagePath = parentFolder + latinName;
+                string imagePath = (parentFolder + latinName).Trim();
 
                 // Запускаем FastStone с параметром (путь к изображению)
                 Process.Start(fastStonePath, $"\"{imagePath}\"");
