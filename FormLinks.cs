@@ -72,15 +72,23 @@ namespace Menu_14
             FormLinks form = new FormLinks();
             form.labelNameRuShow.Text = nameRu;
             form.nameLat.Text = NameLat;
-            string folderPath = ConfigurationManager.AppSettings["catSubCutFotos"] + NameLat;
-            string? firstFile = Directory.EnumerateFiles(folderPath).FirstOrDefault();
-            if (firstFile != null)
+            // Путь к папке с фотографиями вида. Trim нужен для названий вроде "растение не определено! "
+            string folderPath = (ConfigurationManager.AppSettings["catSubCutFotos"] + NameLat).Trim();
+            if (Directory.Exists(folderPath))
             {
-                form.pictureBox1.Image = Image.FromFile(firstFile); //change 44
+                string? firstFile = Directory.EnumerateFiles(folderPath).FirstOrDefault();
+                if (firstFile != null)
+                {
+                    form.pictureBox1.Image = Image.FromFile(firstFile); //change 44
+                }
+                else
+                {
+                    Console.WriteLine("Файлов не найдено.");
+                }
             }
             else
             {
-                Console.WriteLine("Файлов не найдено.");
+                Console.WriteLine($"Папка с фотографиями не найдена: {folderPath}");
             }
 
             // свои заметки в поле номер 13 из смартфона приложения определителя ростения floraincognita
@@ -98,7 +106,7 @@ namespace Menu_14
             form.triadElements.Items.Clear();
 
             // путь к базе данных в ПК файла App.config         
-            form.currentFolderPath = ConfigurationManager.AppSettings["catSubCutFotos"] + NameLat;
+            form.currentFolderPath = folderPath;
    
             PlantDataService service = new PlantDataService();
  
